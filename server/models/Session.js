@@ -1,0 +1,32 @@
+// models/Session.js
+import mongoose from "mongoose";
+
+const SessionSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true
+    },
+    tokenHash: {
+      type: String,
+      required: true,
+      unique: true,
+      index: true
+    },
+    revoked: {
+      type: Boolean,
+      default: false
+    },
+    userAgent: String,
+    ipAddress: String,
+    lastUsedAt: Date,
+    expiresAt: Date
+  },
+  { timestamps: true }
+);
+
+SessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+
+export default mongoose.model("Session", SessionSchema);
